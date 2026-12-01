@@ -1,4 +1,4 @@
-import webpush, { type PushSubscription } from 'web-push';
+import { sendNotification, setVapidDetails, type PushSubscription } from 'web-push';
 import { config } from '../../config.js';
 import { translatePushBackend } from '../notifications/messages.js';
 import {
@@ -33,7 +33,7 @@ function endpointLabel(endpoint: string) {
 
 function configureVapid() {
   if (vapidConfigured || !config.pushEnabled || !config.vapidPublicKey || !config.vapidPrivateKey) return;
-  webpush.setVapidDetails(config.vapidSubject, config.vapidPublicKey, config.vapidPrivateKey);
+  setVapidDetails(config.vapidSubject, config.vapidPublicKey, config.vapidPrivateKey);
   vapidConfigured = true;
 }
 
@@ -99,7 +99,7 @@ export async function sendPushNotifications(payloads: PushNotificationPayload[])
       };
 
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           pushSubscription,
           JSON.stringify({
             notificationId: payload.notificationId,
