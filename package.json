@@ -25,7 +25,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
